@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "ENS Identity SDK - Decentralized Identity Management",
-  description: "Build decentralized identity solutions with ENS-based credential management",
+  title: "Proof Of Me SDK - Decentralized Credential Management",
+  description: "Build decentralized credentialing solutions with ENS-based credential  management",
   generator: "v0.app",
 }
 
