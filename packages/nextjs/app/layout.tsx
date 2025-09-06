@@ -1,24 +1,44 @@
-import "@rainbow-me/rainbowkit/styles.css";
-import { ScaffoldEthAppWithProviders } from "~~/components/ScaffoldEthAppWithProviders";
-import { ThemeProvider } from "~~/components/ThemeProvider";
-import "~~/styles/globals.css";
-import { getMetadata } from "~~/utils/scaffold-eth/getMetadata";
+import type React from "react"
+import type { Metadata } from "next"
+import { Geist_Mono } from "next/font/google"
+import { Analytics } from "@vercel/analytics/next"
+import { ThemeProvider } from "@/components/ThemeProvider"
+import { Toaster } from "@/components/ui/toaster"
+import { Suspense } from "react"
+import "@/styles/globals.css"
 
-export const metadata = getMetadata({
-  title: "Scaffold-ETH 2 App",
-  description: "Built with 🏗 Scaffold-ETH 2",
-});
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+})
 
-const ScaffoldEthApp = ({ children }: { children: React.ReactNode }) => {
+export const metadata: Metadata = {
+  title: "ENS Identity SDK - Decentralized Identity Management",
+  description: "Build decentralized identity solutions with ENS-based credential management",
+  generator: "v0.app",
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
   return (
-    <html suppressHydrationWarning className={``}>
-      <body>
-        <ThemeProvider enableSystem>
-          <ScaffoldEthAppWithProviders>{children}</ScaffoldEthAppWithProviders>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`font-sans ${geistMono.variable} antialiased`}>
+        <ThemeProvider 
+          attribute="class" 
+          defaultTheme="dark" 
+          enableSystem 
+          disableTransitionOnChange
+        >
+          <Suspense fallback={null}>
+            {children}
+          </Suspense>
+          <Toaster />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
-  );
-};
-
-export default ScaffoldEthApp;
+  )
+}
